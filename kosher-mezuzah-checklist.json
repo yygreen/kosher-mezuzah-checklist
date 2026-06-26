@@ -1,0 +1,26 @@
+{
+  "title": "Kosher Mezuzah Checklist",
+  "description": "An open, plain-language checklist of the requirements for a kosher mezuzah scroll. Educational reference only; a specific scroll must be ruled on by a qualified sofer or rav.",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "source_standards": [
+    "Torah: Shema (Devarim 6:4-9) and Vehaya Im Shamoa (Devarim 11:13-21)",
+    "Rambam, Mishneh Torah, Hilchot Tefillin, Mezuzah ve-Sefer Torah",
+    "Shulchan Aruch, Yoreh De'ah 285-291"
+  ],
+  "reference_url": "https://www.kmezuzah.com/faq-kosher-mezuzah",
+  "certified_scrolls_url": "https://www.kmezuzah.com/shop-listing",
+  "disclaimer": "This data is for learning. It does not certify any mezuzah. Always have a specific scroll checked by a qualified, observant sofer.",
+  "checks": [
+    {"id": 1, "requirement": "Handwritten by a certified sofer STaM", "detail": "Hand-written by a trained, observant scribe. Printed or photocopied scrolls are invalid."},
+    {"id": 2, "requirement": "Written lishmah", "detail": "Produced with the specific intent of making a holy mezuzah, including the Divine Names."},
+    {"id": 3, "requirement": "Kosher parchment (klaf)", "detail": "Properly prepared parchment from a kosher species. Paper or synthetic material is invalid."},
+    {"id": 4, "requirement": "Kosher black ink, applied by hand", "detail": "Written with kosher black ink (deyo) using a quill or pen, never printed."},
+    {"id": 5, "requirement": "Both passages complete", "detail": "Contains the Shema and Vehaya Im Shamoa in full, with no missing or extra letters."},
+    {"id": 6, "requirement": "Correct letter forms, written in order (kesidran)", "detail": "Each letter properly shaped, not broken, not touching, surrounded by blank parchment; text written in sequence."},
+    {"id": 7, "requirement": "Ruled lines (sirtut)", "detail": "Lines scored before writing; the Ashkenazi custom is 22 lines in the traditional layout."},
+    {"id": 8, "requirement": "Divine Name on the reverse", "detail": "The Name Sha-dai (shin-dalet-yod) written on the back of the scroll."},
+    {"id": 9, "requirement": "Checked by a qualified examiner", "detail": "Reviewed by trained examiners (maggihim). A computer scan is a helpful aid, not a substitute for a human check."},
+    {"id": 10, "requirement": "Re-checked twice every seven years and affixed correctly", "detail": "Inspected by a sofer twice every seven years; affixed to the right doorpost, upper third, tilted inward, with the blessing."}
+  ]
+}

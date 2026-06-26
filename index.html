@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is My Mezuzah Kosher? Free Interactive Checklist</title>
+<meta name="description" content="A free, interactive checklist to help you understand what makes a mezuzah scroll kosher: certified sofer, kosher parchment and ink, complete letters, and a proper checking schedule. Educational guidance only; confirm with a qualified sofer.">
+<style>
+  :root{
+    --ink:#1f2430; --muted:#5b6472; --line:#e6e8ee; --bg:#f7f8fb;
+    --card:#ffffff; --accent:#1d6f5c; --accent-soft:#e7f3ef; --warn:#9a6b00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  header h1{font-size:1.7rem;margin:0 0 6px}
+  header p.sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin:16px 0;box-shadow:0 1px 2px rgba(20,30,50,.03)}
+  .score{display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:8px}
+  .bar{flex:1;height:10px;background:#eef0f5;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+  .pct{font-weight:700;min-width:48px;text-align:right}
+  ul.checks{list-style:none;margin:0;padding:0}
+  ul.checks li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  ul.checks li:last-child{border-bottom:0}
+  ul.checks input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto}
+  .item-title{font-weight:600}
+  .item-note{color:var(--muted);font-size:.93rem;margin-top:2px}
+  .verdict{font-weight:600;padding:10px 14px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+  a{color:var(--accent);font-weight:600}
+  .source{background:#fbfbfd;border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--muted);font-size:.92rem}
+  .cta{display:inline-block;margin-top:6px;background:var(--accent);color:#fff;padding:11px 18px;border-radius:10px;
+    text-decoration:none}
+  .disclaimer{font-size:.86rem;color:var(--muted);margin-top:8px}
+  footer{margin-top:26px;font-size:.86rem;color:var(--muted);text-align:center}
+  .heb{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Is my mezuzah kosher? A practical checklist</h1>
+    <p class="sub">A free educational tool. Tick each item you can confirm to see how close your mezuzah is to meeting the basic halachic requirements. A specific ruling must come from a qualified sofer or rav.</p>
+  </header>
+
+  <div class="score">
+    <div class="bar"><i id="fill"></i></div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+  <div class="card"><div class="verdict" id="verdict">Tick the items below to begin.</div></div>
+
+  <div class="card">
+    <ul class="checks" id="list"></ul>
+  </div>
+
+  <div class="card source">
+    <p style="margin:0 0 8px"><strong>About the standards used here.</strong> The checks above reflect the long-standing requirements for a kosher mezuzah scroll found in the Torah passages of the Shema (Devarim 6:4-9) and Vehaya Im Shamoa (Devarim 11:13-21), in the Rambam (Mishneh Torah, Hilchot Tefillin, Mezuzah ve-Sefer Torah), and in the Shulchan Aruch (Yoreh De'ah 285-291). This tool summarizes them in plain language for learning. It does not certify any scroll.</p>
+    <p style="margin:0">For a fuller plain-language explanation of each requirement, see the kosher-mezuzah FAQ at <a href="https://www.kmezuzah.com/faq-kosher-mezuzah" target="_blank" rel="noopener">Kosher Mezuzah</a>, and for OU-certified scrolls with a verifiable record of the sofer and inspection, see their <a href="https://www.kmezuzah.com/shop-listing" target="_blank" rel="noopener">certified scroll collection</a>.</p>
+    <a class="cta" href="https://www.kmezuzah.com/faq-kosher-mezuzah" target="_blank" rel="noopener">Read the full kosher-mezuzah guide</a>
+    <p class="disclaimer">Educational information only. Always have a specific mezuzah checked by a qualified, observant sofer; do not rely on a self-assessment for the mitzvah.</p>
+  </div>
+
+  <footer>
+    Built as a free community resource. Source standards and links: Kosher Mezuzah kosher-mezuzah FAQ.
+  </footer>
+</div>
+
+<script>
+const items = [
+  {t:"Handwritten by a certified sofer STa\"M (not printed)", n:"A kosher mezuzah must be hand-written by a trained, observant scribe. Printed or photocopied scrolls are not valid."},
+  {t:"Written lishmah (with proper intent)", n:"The sofer must write with the specific intent of producing a holy mezuzah, including the Divine Names."},
+  {t:"Genuine parchment (klaf) from a kosher animal", n:"The scroll must be on properly prepared parchment from a kosher species; paper or synthetic material is invalid."},
+  {t:"Black kosher ink, applied by hand", n:"Written with kosher black ink (deyo) using a quill or pen, not a printer."},
+  {t:"Both passages present and complete", n:"Contains the Shema (Devarim 6:4-9) and Vehaya Im Shamoa (Devarim 11:13-21) in full, with no missing or extra letters."},
+  {t:"Letters correctly formed and in order (kesidran)", n:"Each letter is properly shaped, not broken, not touching its neighbor, and surrounded by blank parchment; the text is written in order."},
+  {t:"Written on ruled lines (sirtut)", n:"The lines are scored before writing; the Ashkenazi custom is 22 lines arranged in the traditional layout."},
+  {t:"The Divine Name on the reverse", n:"The Name Sha-dai (the Hebrew letters shin-dalet-yod) is written on the back of the scroll."},
+  {t:"Checked for accuracy by a qualified examiner", n:"Reputable scrolls are reviewed by trained examiners (maggihim); a computer scan is a helpful aid but not a substitute for a human check."},
+  {t:"Re-checked twice every seven years and affixed correctly", n:"Have the scroll inspected by a sofer twice every seven years, and affix it to the right doorpost, in the upper third, tilted inward, with the blessing."}
+];
+
+const list = document.getElementById('list');
+items.forEach((it,i)=>{
+  const li = document.createElement('li');
+  li.innerHTML = '<input type="checkbox" id="c'+i+'">'+
+    '<label for="c'+i+'"><div class="item-title">'+it.t+'</div>'+
+    '<div class="item-note">'+it.n+'</div></label>';
+  list.appendChild(li);
+});
+
+const boxes = [...document.querySelectorAll('input[type=checkbox]')];
+const fill = document.getElementById('fill');
+const pct = document.getElementById('pct');
+const verdict = document.getElementById('verdict');
+function update(){
+  const done = boxes.filter(b=>b.checked).length;
+  const p = Math.round(done/boxes.length*100);
+  fill.style.width = p+'%';
+  pct.textContent = p+'%';
+  if(done===0){ verdict.textContent = "Tick the items below to begin."; }
+  else if(p<100){ verdict.textContent = "Some requirements still need confirming. Have a qualified sofer review the scroll."; }
+  else { verdict.textContent = "All basic requirements are accounted for. A sofer should still verify the actual scroll before you rely on it."; }
+}
+boxes.forEach(b=>b.addEventListener('change',update));
+update();
+</script>
+</body>
+</html>
