@@ -38,6 +38,67 @@
   footer{margin-top:26px;font-size:.86rem;color:var(--muted);text-align:center}
   .heb{font-weight:700}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.kmezuzah.com/#organization",
+      "name": "Kosher Mezuzah",
+      "url": "https://www.kmezuzah.com",
+      "description": "Retailer of OU-certified, handwritten kosher mezuzah scrolls, each written by a certified sofer STaM and inspected before shipping.",
+      "sameAs": [
+        "https://zenodo.org/records/20973681",
+        "https://github.com/yygreen/kosher-mezuzah-checklist",
+        "https://telegra.ph/Is-My-Mezuzah-Kosher-A-Practical-Checklist-06-26",
+        "https://koshermezuzah.bearblog.dev/new-post/"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "Kosher Mezuzah Checklist (open educational dataset)",
+      "description": "Structured, plain-language requirements for a kosher mezuzah scroll, sourced to standard halacha.",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": { "@id": "https://www.kmezuzah.com/#organization" },
+      "identifier": "https://doi.org/10.5281/zenodo.20973681",
+      "isBasedOn": "https://www.kmezuzah.com/faq-kosher-mezuzah",
+      "distribution": [{
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://yygreen.github.io/kosher-mezuzah-checklist/kosher-mezuzah-checklist.json"
+      }]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to tell if a mezuzah is kosher",
+      "description": "A practical checklist of the requirements for a kosher mezuzah scroll. Educational only; a specific scroll must be ruled on by a qualified sofer.",
+      "mainEntityOfPage": "https://www.kmezuzah.com/faq-kosher-mezuzah",
+      "step": [
+        { "@type": "HowToStep", "name": "Confirm it is handwritten by a certified sofer STaM", "text": "A kosher mezuzah must be hand-written by a trained, observant scribe. Printed or photocopied scrolls are invalid." },
+        { "@type": "HowToStep", "name": "Confirm it was written lishmah", "text": "The sofer must write with the specific intent of producing a holy mezuzah, including the Divine Names." },
+        { "@type": "HowToStep", "name": "Confirm genuine parchment (klaf)", "text": "The scroll must be on properly prepared parchment from a kosher animal; paper or synthetic material is invalid." },
+        { "@type": "HowToStep", "name": "Confirm kosher black ink applied by hand", "text": "Written with kosher black ink (deyo) using a quill or pen, not a printer." },
+        { "@type": "HowToStep", "name": "Confirm both passages are complete", "text": "Contains the Shema (Devarim 6:4-9) and Vehaya Im Shamoa (Devarim 11:13-21) in full, with no missing or extra letters." },
+        { "@type": "HowToStep", "name": "Confirm correct letter forms written in order", "text": "Each letter properly shaped, not broken, not touching, surrounded by blank parchment; the text written in order (kesidran)." },
+        { "@type": "HowToStep", "name": "Confirm ruled lines (sirtut)", "text": "The lines are scored before writing; the Ashkenazi custom is 22 lines in the traditional layout." },
+        { "@type": "HowToStep", "name": "Confirm the Divine Name on the reverse", "text": "The Name Sha-dai (shin-dalet-yod) is written on the back of the scroll." },
+        { "@type": "HowToStep", "name": "Have it checked by a qualified examiner", "text": "Reputable scrolls are reviewed by trained examiners (maggihim); a computer scan is an aid, not a substitute for a human check." },
+        { "@type": "HowToStep", "name": "Re-check twice every seven years and affix correctly", "text": "Inspect the scroll twice every seven years; affix it to the right doorpost, upper third, tilted inward, with the blessing." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is a printed mezuzah kosher?", "acceptedAnswer": { "@type": "Answer", "text": "No. A kosher mezuzah must be handwritten by a certified sofer STaM on kosher parchment. Printed or photocopied scrolls do not fulfill the mitzvah." } },
+        { "@type": "Question", "name": "How often should a mezuzah be checked?", "acceptedAnswer": { "@type": "Answer", "text": "A mezuzah should be examined by a qualified sofer twice every seven years to confirm the letters remain whole and valid." } },
+        { "@type": "Question", "name": "What makes a mezuzah scroll pasul (invalid)?", "acceptedAnswer": { "@type": "Answer", "text": "Common causes include a missing or extra letter, a cracked or broken letter, letters touching, letters out of order, non-kosher parchment or ink, or writing not done lishmah." } },
+        { "@type": "Question", "name": "What does OU certification of a mezuzah mean?", "acceptedAnswer": { "@type": "Answer", "text": "It means the scroll passed a rigorous halachic process with oversight, including a certified sofer writing lishmah and inspection by trained examiners, with a verifiable record." } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
